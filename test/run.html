@@ -19,9 +19,11 @@
 	<script src="../src/waitingfor.js"></script>
 	<script src="waitingfor.test.js"></script>
 	<script>
-		mocha.checkLeaks();
-		mocha.globals(['jQuery', 'browserTestRunner']);
-		window.browserTestRunner = mocha.run();
+		window.addEventListener('DOMContentLoaded', function () {
+			mocha.checkLeaks();
+			mocha.globals(['jQuery', 'browserTestRunner']);
+			window.browserTestRunner = mocha.run();
+		});
 	</script>
 </body>
 
