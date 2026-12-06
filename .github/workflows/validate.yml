@@ -1,0 +1,58 @@
+name: Validate
+on:
+  pull_request:
+  push:
+    branches: [master, security/compatible-locks]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        lock: [npm, yarn]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact npm lock
+        if: matrix.lock == 'npm'
+        run: npm ci --ignore-scripts
+      - name: Install exact Yarn lock
+        if: matrix.lock == 'yarn'
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+          yarn install --frozen-lockfile --ignore-scripts --non-interactive
+      - name: Check all severity advisories
+        run: |
+          if [ '${{ matrix.lock }}' = npm ]; then npm audit; else yarn audit; fi
+      - name: Lint and build distributions
+        run: ./node_modules/.bin/gulp
+      - name: Verify Mocha discovery and ignore behavior
+        run: |
+          printf "global.chai = require(process.cwd() + '/node_modules/chai');\n" > "$RUNNER_TEMP/mocha-setup.cjs"
+          printf "throw new Error('ignored file was loaded');\n" > test/ignored-case.test.js
+          ./node_modules/.bin/mocha --dry-run --require "$RUNNER_TEMP/mocha-setup.cjs" --reporter json --ignore 'test/ignored-*.test.js' 'test/*.test.js' > "$RUNNER_TEMP/mocha-discovery.json"
+          node -e 'const r=require(process.argv[1]); if(r.stats.tests !== 8 || r.stats.passes !== 8 || r.stats.failures) throw Error(JSON.stringify(r.stats))' "$RUNNER_TEMP/mocha-discovery.json"
+      - name: Verify Mocha watch and matching behavior
+        run: |
+          ./node_modules/.bin/mocha --watch --dry-run --require "$RUNNER_TEMP/mocha-setup.cjs" --reporter json --ignore 'test/ignored-*.test.js' 'test/*.test.js' > "$RUNNER_TEMP/mocha-watch.log" 2>&1 &
+          watcher=$!
+          trap 'kill -INT "$watcher" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do grep -q '"tests": 8' "$RUNNER_TEMP/mocha-watch.log" && break; sleep 0.5; done
+          grep -q '"tests": 8' "$RUNNER_TEMP/mocha-watch.log"
+          touch test/waitingfor.test.js
+          for i in $(seq 1 40); do [ "$(grep -c '"tests": 8' "$RUNNER_TEMP/mocha-watch.log")" -ge 2 ] && break; sleep 0.5; done
+          [ "$(grep -c '"tests": 8' "$RUNNER_TEMP/mocha-watch.log")" -ge 2 ]
+      - run: ./node_modules/.bin/playwright install chromium
+      - name: Run all existing browser assertions on source and minified distribution
+        run: |
+          npm test
+          cp build/bootstrap-waitingfor.min.js src/waitingfor.js
+          npm test

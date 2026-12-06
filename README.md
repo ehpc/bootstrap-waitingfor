@@ -57,24 +57,16 @@ possible options for progressType are
 
 ## Contributing
 
-:fire:Before:fire: making a pull request do the following steps:
+Install Node.js 22.13 or later, then run these commands from the project directory:
 
-1. Run `gulp`
-2. Make sure `gulp` doesn't return any errors
-3. Open `test/run.html` in your favorite browser
-4. Make sure there are no errors in dev console
-5. Make sure all dialogs behave correctly
+```sh
+npm ci --ignore-scripts
+./node_modules/.bin/playwright install chromium
+./node_modules/.bin/gulp
+npm test
+```
 
-Setting up the environment:
-
-1. Install `Node.js`
-2. Go to your project directory
-3. Run `npm install -g bower`
-4. Run `npm install -g gulp`
-5. Run `npm install`
-6. Run `bower install`
-
-:sunflower:You should only modify files inside `src` or `test` directories!:sunflower: Files in the `build` directory are generated **automatically** after running `gulp`.
+The local Gulp build checks code style and generates the files in `build`. The browser tests run the existing dialog suite in headless Chromium. Before submitting a pull request, ensure both the build and tests pass.
 
 ## Examples
 
