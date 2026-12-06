@@ -1,0 +1,19 @@
+name: Inspect JSCS migration
+on:
+  push:
+    branches: [security/compatible-locks]
+permissions:
+  contents: read
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Convert existing style configuration
+        run: npx --yes --package=polyjuice polyjuice --jscs .jscsrc
