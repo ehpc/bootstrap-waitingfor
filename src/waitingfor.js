@@ -28,8 +28,7 @@
             $dialog.remove();
         }
         $('#bootstrapWaitingforModal').remove();
-        var nonceAttr = settings.nonce === null ? ''
-            : ' nonce="' + settings.nonce + '"',
+        var nonceAttr = settings.nonce === null ? '' : ' nonce="' + settings.nonce + '"',
             elem = $.parseHTML(
                 '<div id="bootstrapWaitingforModal" class="modal fade" ' +
                 'data-backdrop="static" data-keyboard="false" tabindex="-1" role="dialog" aria-hidden="true" style="padding-top:15%; overflow-y:visible;"' + nonceAttr + '>' +
@@ -62,7 +61,7 @@
          *   options.headerText - if the option is set to boolean false,
          *     it will hide the header and "message" will be set in a paragraph above the progress bar.
          *     When headerText is a not-empty string, "message" becomes a content
-         *     above the progress bar and headerText string will be set as a text inside the H3;
+         *     above the progress bar and headerText string will be set as the text inside the H3;
          *   options.headerSize - this will generate a heading corresponding to the size number. Like <h1>, <h2>, <h3> etc;
          *   options.headerClass - extra class(es) for the header tag;
          *   options.dialogSize - bootstrap postfix for dialog size, e.g. "sm", "m";
