@@ -1,4 +1,4 @@
-name: Inspect JSCS migration
+name: Inspect complete lint migration
 on:
   push:
     branches: [security/compatible-locks]
@@ -15,5 +15,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Convert existing style configuration
-        run: npx --yes --package=polyjuice polyjuice --jscs .jscsrc
+      - name: Convert both existing configurations
+        run: npx --yes --package=polyjuice polyjuice --jscs .jscsrc --jshint .jshintrc
