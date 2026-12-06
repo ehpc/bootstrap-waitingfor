@@ -34,6 +34,8 @@ async function main() {
         const stats = await page.evaluate(() => window.browserTestRunner.stats);
         console.log('Browser suite:', stats);
         if (stats.tests !== 8 || stats.passes !== 8 || stats.failures !== 0 || stats.pending !== 0) {
+            const failures = await page.evaluate(() => Array.from(document.querySelectorAll('#mocha .test.fail'), el => el.innerText));
+            console.error('Browser failures:', failures);
             throw new Error('Browser suite did not pass all existing tests');
         }
     } finally {
