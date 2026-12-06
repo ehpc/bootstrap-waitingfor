@@ -1,6 +1,4 @@
 language: node_js
 node_js:
-  - "0.12"
-before_script:
-  - npm install -g gulp
-script: gulp
+  - '22'
+script: ./node_modules/.bin/gulp

@@ -1,0 +1,57 @@
+import stylistic from '@stylistic/eslint-plugin';
+import globals from 'globals';
+
+export default [{
+    files: ['src/**/*.js'],
+    languageOptions: {
+        ecmaVersion: 5,
+        sourceType: 'script',
+        globals: { ...globals.browser, ...globals.jquery, ...globals.mocha, ...globals.node, define: 'readonly' }
+    },
+    plugins: { '@stylistic': stylistic },
+    rules: {
+        'no-bitwise': 'error',
+        'camelcase': ['error', { properties: 'never' }],
+        'curly': ['error', 'all'],
+        'eqeqeq': 'error',
+        'guard-for-in': 'error',
+        'no-extend-native': 'error',
+        'no-use-before-define': ['error', { functions: false }],
+        'no-caller': 'error',
+        'no-empty': 'error',
+        'no-irregular-whitespace': 'error',
+        'no-undef': 'error',
+        'no-unused-vars': 'error',
+        'no-eval': 'error',
+        'no-implied-eval': 'error',
+        'no-debugger': 'error',
+        'no-shadow': 'error',
+        'dot-notation': ['error', { allowPattern: '^[a-z]+(_[a-z]+)+$' }],
+        'no-multi-str': 'error',
+        'no-with': 'error',
+        'one-var': ['error', 'always'],
+        '@stylistic/indent': ['error', 4, { SwitchCase: 1 }],
+        '@stylistic/operator-linebreak': ['error', 'after'],
+        '@stylistic/wrap-iife': 'error',
+        '@stylistic/comma-style': ['error', 'last'],
+        '@stylistic/max-len': ['error', { code: 200, tabWidth: 4, ignoreUrls: true, ignoreRegExpLiterals: true }],
+        '@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
+        '@stylistic/no-mixed-spaces-and-tabs': ['error', 'smart-tabs'],
+        '@stylistic/no-trailing-spaces': 'error',
+        '@stylistic/comma-dangle': ['error', 'never'],
+        '@stylistic/comma-spacing': ['error', { before: false, after: true }],
+        '@stylistic/semi-spacing': ['error', { before: false, after: true }],
+        '@stylistic/space-before-blocks': ['error', 'always'],
+        '@stylistic/keyword-spacing': 'error',
+        '@stylistic/semi': ['error', 'always'],
+        '@stylistic/space-infix-ops': 'error',
+        '@stylistic/eol-last': ['error', 'always'],
+        '@stylistic/dot-location': ['error', 'property'],
+        '@stylistic/space-before-function-paren': ['error', { anonymous: 'always', named: 'never', asyncArrow: 'always' }],
+        '@stylistic/linebreak-style': ['error', 'unix'],
+        '@stylistic/key-spacing': ['error', { beforeColon: false, afterColon: true }],
+        '@stylistic/space-unary-ops': ['error', { words: true, nonwords: false }],
+        '@stylistic/no-multiple-empty-lines': ['error', { max: 1 }],
+        'capitalized-comments': ['error', 'always', { ignoreConsecutiveComments: true }]
+    }
+}];
