@@ -39,7 +39,7 @@ export default [{
         'no-multi-str': 'error',
         'no-with': 'error',
         'one-var': ['error', 'always'],
-        '@stylistic/indent': ['error', 4, { SwitchCase: 1 }],
+        '@stylistic/indent': ['error', 4, { SwitchCase: 1, ignoredNodes: ['ConditionalExpression'] }],
         '@stylistic/operator-linebreak': ['error', 'after', { overrides: { ':': 'ignore' } }],
         '@stylistic/wrap-iife': 'error',
         '@stylistic/comma-style': ['error', 'last'],
