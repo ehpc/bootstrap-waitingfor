@@ -16,7 +16,7 @@ export default [{
         'eqeqeq': 'error',
         'guard-for-in': 'error',
         'no-extend-native': 'error',
-        'no-use-before-define': ['error', { functions: false }],
+        'no-use-before-define': ['error', { functions: true }],
         'no-caller': 'error',
         'no-empty': 'error',
         'no-irregular-whitespace': 'error',
